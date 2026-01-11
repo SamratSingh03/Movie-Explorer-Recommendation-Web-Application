@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse - Ultimate Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <nav class="navbar">
+        <div class="logo">CINE<span class="red-text">VERSE</span></div>
+        <div class="nav-links">
+            <span id="user-greeting" class="hidden">Hello, <span id="username-display">User</span></span>
+            <button id="my-list-btn" class="nav-btn hidden"><i class="fas fa-bookmark"></i> My Watchlist</button>
+            <button id="login-btn" class="nav-btn primary-btn">Sign In</button>
+            <button id="logout-btn" class="nav-btn hidden">Sign Out</button>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero-section">
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fas fa-fire gold-text"></i> #1 Trending Worldwide</span>
+            <h1 class="hero-title">OPPENHEIMER</h1>
+            <div class="hero-meta">
+                <span>2023</span>
+                <span class="rating-badge">IMDB 8.4</span>
+                <span>3h 0min</span>
+            </div>
+            <p class="hero-desc">The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb, forever changing the course of history.</p>
+            <div class="hero-btns">
+                <button class="btn-large play" onclick="showDetails('tt15398776')"><i class="fas fa-play"></i> Watch Trailer</button>
+                <button class="btn-large list" onclick="toggleFavorite('tt15398776', this)"><i class="fas fa-plus"></i> Add to Watchlist</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="genre-wrapper-sticky">
+             <div class="genre-wrapper">
+                <div class="genre-bar">
+                    <button class="genre-tag active" onclick="searchByGenre('All')">Top Picks</button>
+                    <button class="genre-tag" onclick="searchByGenre('Action')">Action</button>
+                    <button class="genre-tag" onclick="searchByGenre('Drama')">Drama</button>
+                    <button class="genre-tag" onclick="searchByGenre('Sci-Fi')">Sci-Fi</button>
+                    <button class="genre-tag" onclick="searchByGenre('Comedy')">Comedy</button>
+                    <button class="genre-tag" onclick="searchByGenre('Thriller')">Thriller</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="controls">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="movie-input" placeholder="Search titles, people, genres...">
+                </div>
+                <div class="filter-box">
+                    <select id="lang-select" class="custom-select">
+                        <option value="">Global</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Korean">Korean</option>
+                    </select>
+                    <button id="search-btn">Find Movie</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="movie-container" class="movie-grid"></div>
+
+        <section id="my-list-section" class="hidden">
+            <div class="section-header">
+                <h2 class="section-title">MY <span class="red-text">WATCHLIST</span></h2>
+                <div class="divider"></div>
+            </div>
+            <div id="my-list-container" class="movie-grid"></div>
+        </section>
+    </main>
+
+    <button id="scroll-top-btn" class="hidden"><i class="fas fa-arrow-up"></i></button>
+
+    <div id="movie-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body" id="modal-details">
+                </div>
+            
+            <div class="review-section">
+                <h3><i class="fas fa-star gold-text"></i> Reviews & Ratings</h3>
+                
+                <div class="review-form hidden" id="review-form-container">
+                    <div class="star-rating">
+                        <input type="radio" name="rate" id="rate-5" value="5"><label for="rate-5" title="5 stars"></label>
+                        <input type="radio" name="rate" id="rate-4" value="4"><label for="rate-4" title="4 stars"></label>
+                        <input type="radio" name="rate" id="rate-3" value="3"><label for="rate-3" title="3 stars"></label>
+                        <input type="radio" name="rate" id="rate-2" value="2"><label for="rate-2" title="2 stars"></label>
+                        <input type="radio" name="rate" id="rate-1" value="1"><label for="rate-1" title="1 star"></label>
+                    </div>
+                    <textarea id="review-text" placeholder="What did you think of the movie?"></textarea>
+                    <button id="submit-review-btn">Post Review</button>
+                </div>
+                <div id="login-warning" class="login-warning">Please <a href="#" id="modal-login-link">Sign In</a> to write a review.</div>
+
+                <div id="reviews-list" class="reviews-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content auth-content">
+            <span class="close-auth">&times;</span>
+            <div class="auth-box">
+                <h2 id="auth-title">MEMBER <span class="red-text">LOGIN</span></h2>
+                <form id="auth-form">
+                    <input type="text" id="auth-username" placeholder="Username" required>
+                    <input type="password" id="auth-password" placeholder="Password" required>
+                    <button type="submit" class="auth-submit">ENTER CINEMA</button>
+                </form>
+                <p class="auth-switch">
+                    <span id="switch-text">New here? </span>
+                    <span id="auth-toggle" class="red-text pointer">Create Account</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
